@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repuestos Alfa Romeo Colombia | ¿Necesitas repuestos? Cotiza aquí (1965 - 2026)</title>
+  <meta name="description" content="Repuestos originales OEM y homologados para Alfa Romeo en Colombia. Todos los modelos desde 1965 hasta 2026. Envíos a los 32 municipios principales. Cotiza aquí por WhatsApp.">
+  <meta name="keywords" content="repuestos alfa romeo colombia, partes alfa romeo bogota, repuestos alfa romeo medellin, alfa romeo 156, 159, giulia, stelvio, tonale, mito, giulietta">
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --card: #1a1a1f;
+      --alfa-red: #b80f1d;
+      --alfa-red-hover: #d91424;
+      --text: #f3f3f3;
+      --muted: #a1a1aa;
+      --border: #2c2c34;
+      --wa: #25d366;
+      --wa-hover: #20bd5a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 85px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #16161a 0%, #2a0a0e 100%);
+      border-bottom: 2px solid var(--alfa-red);
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(184, 15, 29, 0.2);
+      border: 1px solid var(--alfa-red);
+      color: #ff6b78;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+    header p { color: var(--muted); max-width: 600px; margin: 0 auto 1.2rem; font-size: 0.95rem; }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--wa);
+      color: #052e16;
+      font-weight: 800;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+    }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+
+    /* Main Container */
+    main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
+    h2 { font-size: 1.35rem; margin: 2rem 0 1rem; border-left: 4px solid var(--alfa-red); padding-left: 0.6rem; }
+
+    /* Guarantees */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      border-radius: 10px;
+    }
+    .info-card h3 { font-size: 1rem; color: #fff; margin-bottom: 0.3rem; }
+    .info-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Banner intermedio */
+    .cta-banner {
+      background: linear-gradient(90deg, #2a0a0e 0%, #1a1a1f 100%);
+      border: 1px solid var(--alfa-red);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .cta-banner h3 { font-size: 1.15rem; margin-bottom: 0.2rem; }
+    .cta-banner p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Search & Models */
+    .search-box {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+    .model-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .model-card:hover {
+      border-color: var(--wa);
+      transform: translateY(-2px);
+    }
+    .model-card .years { font-size: 0.78rem; color: #ff6b78; font-weight: 700; }
+    .model-card .name { font-size: 1.05rem; font-weight: 700; color: #fff; margin-top: 0.15rem; }
+    .model-card .cta {
+      font-size: 0.85rem;
+      background: var(--wa);
+      color: #052e16;
+      text-align: center;
+      padding: 0.55rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    .model-card:hover .cta { background: var(--wa-hover); }
+
+    /* Cities */
+    .cities-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .city-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .city-pill:hover { border-color: var(--alfa-red); color: #fff; }
+
+    /* Footer & Floating WA */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .float-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--wa);
+      color: #052e16;
+      font-weight: 800;
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      z-index: 99;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Especialistas en Colombia · 1965 – 2026</div>
+    <h1>Repuestos para Alfa Romeo Colombia</h1>
+    <p>Importación y venta de repuestos originales OEM y homologados para clásicos, deportivos, sedanes y SUV. Envíos seguros a los 32 municipios principales.</p>
+    <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20Alfa%20Romeo.%20Quiero%20cotizar%20aqu%C3%AD." target="_blank" rel="noopener">
+      ¿Necesitas repuestos? Cotiza aquí
+    </a>
+  </header>
+
+  <main>
+    <div class="grid-3">
+      <div class="info-card">
+        <h3>Repuestos Originales (OEM)</h3>
+        <p>Garantía de 1 año en piezas originales de fábrica y bajo importación directa.</p>
+      </div>
+      <div class="info-card">
+        <h3>Repuestos Homologados</h3>
+        <p>Alternativas de alta calidad con garantía de 3 meses para mantenimiento y reparación.</p>
+      </div>
+      <div class="info-card">
+        <h3>Cobertura Nacional</h3>
+        <p>Despachos a las 32 capitales y municipios principales de Colombia con guía de seguimiento.</p>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>¿Necesitas repuestos para tu Alfa Romeo?</h3>
+        <p>Toca el botón o selecciona tu modelo abajo para ir directo a WhatsApp.</p>
+      </div>
+      <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20quiero%20cotizar%20un%20repuesto%20para%20mi%20Alfa%20Romeo." target="_blank" rel="noopener">
+        Cotiza aquí · 317 802 0711
+      </a>
+    </div>
+
+    <h2>Toca tu Modelo o Serie para Cotizar (1965 – 2026)</h2>
+    <input type="text" id="search" class="search-box" placeholder="Buscar modelo o año (ej. 156, Giulia, Spider, 1974, Stelvio, Tonale)...">
+    <div class="models-grid" id="modelsList"></div>
+
+    <h2>Envíos a los 32 Municipios Principales (clic para cotizar envío)</h2>
+    <div class="cities-grid" id="citiesList"></div>
+  </main>
+
+  <footer>
+    <p><strong>Repuestos Alfa Romeo Colombia</strong></p>
+    <p style="margin: 0.6rem 0;">
+      <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20Alfa%20Romeo.%20Deseo%20cotizar%20aqu%C3%AD." target="_blank" rel="noopener">
+        ¿Necesitas repuestos? Cotiza aquí
+      </a>
+    </p>
+    <p>Motor, suspensión, frenos, caja de cambios, electrónica, carrocería y empaques.</p>
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20mi%20Alfa%20Romeo." target="_blank" rel="noopener">
+    Cotiza aquí · WhatsApp
+  </a>
+
+  <script>
+    const waNumber = "573178020711";
+
+    const models = [
+      { name: "Giulia Sprint GT / GTV / GTA", years: "1965 – 1977" },
+      { name: "Spider (Duetto / Serie 1-4)", years: "1966 – 1994" },
+      { name: "1750 / 2000 Berlina", years: "1968 – 1977" },
+      { name: "Montreal", years: "1970 – 1977" },
+      { name: "Alfasud / Sprint", years: "1971 – 1989" },
+      { name: "Alfetta / GTV6", years: "1972 – 1987" },
+      { name: "Giulietta (Tipo 116)", years: "1977 – 1985" },
+      { name: "Alfa 6", years: "1979 – 1987" },
+      { name: "Alfa 33", years: "1983 – 1995" },
+      { name: "Alfa 75 (Milano)", years: "1985 – 1992" },
+      { name: "Alfa 90", years: "1984 – 1987" },
+      { name: "Alfa 164", years: "1987 – 1998" },
+      { name: "SZ / RZ", years: "1989 – 1994" },
+      { name: "Alfa 155", years: "1992 – 1998" },
+      { name: "Alfa 145 / 146", years: "1994 – 2001" },
+      { name: "GTV / Spider (916)", years: "1995 – 2005" },
+      { name: "Alfa 156 / Sportwagon", years: "1997 – 2007" },
+      { name: "Alfa 166", years: "1998 – 2007" },
+      { name: "Alfa 147 / GTA", years: "2000 – 2010" },
+      { name: "Alfa GT", years: "2003 – 2010" },
+      { name: "Alfa 159 / Sportwagon", years: "2005 – 2011" },
+      { name: "Brera / Spider (939)", years: "2005 – 2010" },
+      { name: "8C Competizione", years: "2007 – 2010" },
+      { name: "Alfa Romeo MiTo", years: "2008 – 2018" },
+      { name: "Giulietta (940)", years: "2010 – 2020" },
+      { name: "Alfa Romeo 4C / Spider", years: "2013 – 2020" },
+      { name: "Giulia (952)", years: "2016 – 2026" },
+      { name: "Stelvio", years: "2017 – 2026" },
+      { name: "Tonale", years: "2022 – 2026" },
+      { name: "Junior (Milano)", years: "2024 – 2026" }
+    ];
+
+    const cities = [
+      "Leticia", "Medellín", "Arauca", "Barranquilla", "Bogotá", "Cartagena",
+      "Tunja", "Manizales", "Florencia", "Yopal", "Popayán", "Valledupar",
+      "Quibdó", "Montería", "Inírida", "San José del Guaviare", "Neiva",
+      "Riohacha", "Santa Marta", "Villavicencio", "Pasto", "Cúcuta",
+      "Mocoa", "Armenia", "Pereira", "San Andrés", "Bucaramanga",
+      "Sincelejo", "Ibagué", "Cali", "Mitú", "Puerto Carreño"
+    ];
+
+    const modelsContainer = document.getElementById("modelsList");
+    const searchInput = document.getElementById("search");
+
+    function renderModels(filter = "") {
+      const q = filter.toLowerCase().trim();
+      const filtered = models.filter(m =>
+        m.name.toLowerCase().includes(q) || m.years.includes(q)
+      );
+      modelsContainer.innerHTML = filtered.map(m => {
+        const msg = encodeURIComponent(`Hola, necesito repuestos para Alfa Romeo ${m.name} (${m.years}). Quiero cotizar aquí.`);
+        return `
+          <a class="model-card" href="https://wa.me/${waNumber}?text=${msg}" target="_blank" rel="noopener">
+            <div>
+              <div class="years">${m.years}</div>
+              <div class="name">${m.name}</div>
+            </div>
+            <div class="cta">Cotiza aquí</div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    searchInput.addEventListener("input", e => renderModels(e.target.value));
+    renderModels();
+
+    document.getElementById("citiesList").innerHTML = cities.map(c => {
+      const cityMsg = encodeURIComponent(`Hola, necesito cotizar repuestos para Alfa Romeo con envío a ${c}.`);
+      return `<a class="city-pill" href="https://wa.me/${waNumber}?text=${cityMsg}" target="_blank" rel="noopener">${c}</a>`;
+    }).join("");
+  </script>
+</body>
+</html>
