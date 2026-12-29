@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Repuestos Alfa Romeo Colombia | ¿Necesitas repuestos? Cotiza aquí (1965 - 2026)</title>
-  <meta name="description" content="Repuestos originales OEM y homologados para Alfa Romeo en Colombia. Todos los modelos desde 1965 hasta 2026. Envíos a los 32 municipios principales. Cotiza aquí por WhatsApp.">
+  <title>Repuestos Alfa Romeo Colombia | Originales y Homologados (1965 - 2026)</title>
+  <meta name="description" content="Repuestos originales OEM y homologados para Alfa Romeo en Colombia. Todos los modelos desde 1965 hasta 2026. Envíos a los 32 municipios principales.">
   <meta name="keywords" content="repuestos alfa romeo colombia, partes alfa romeo bogota, repuestos alfa romeo medellin, alfa romeo 156, 159, giulia, stelvio, tonale, mito, giulietta">
   <style>
     :root {
       --bg: #0f0f11;
       --card: #1a1a1f;
       --alfa-red: #b80f1d;
-      --alfa-red-hover: #d91424;
       --text: #f3f3f3;
       --muted: #a1a1aa;
       --border: #2c2c34;
@@ -26,7 +25,7 @@
     header {
       background: linear-gradient(135deg, #16161a 0%, #2a0a0e 100%);
       border-bottom: 2px solid var(--alfa-red);
-      padding: 2rem 1rem;
+      padding: 2.2rem 1rem;
       text-align: center;
     }
     .badge {
@@ -43,12 +42,11 @@
       margin-bottom: 0.8rem;
     }
     h1 { font-size: 1.85rem; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
-    header p { color: var(--muted); max-width: 600px; margin: 0 auto 1.2rem; font-size: 0.95rem; }
+    header p { color: var(--muted); max-width: 600px; margin: 0 auto 1.3rem; font-size: 0.95rem; }
     .btn-wa {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
       background: var(--wa);
       color: #052e16;
       font-weight: 800;
@@ -56,13 +54,12 @@
       border-radius: 8px;
       font-size: 1rem;
       transition: transform 0.15s ease, background 0.15s ease;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
     }
     .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
 
     /* Main Container */
     main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
-    h2 { font-size: 1.35rem; margin: 2rem 0 1rem; border-left: 4px solid var(--alfa-red); padding-left: 0.6rem; }
+    h2 { font-size: 1.3rem; margin: 2rem 0 1rem; border-left: 4px solid var(--alfa-red); padding-left: 0.6rem; }
 
     /* Guarantees */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
@@ -74,22 +71,6 @@
     }
     .info-card h3 { font-size: 1rem; color: #fff; margin-bottom: 0.3rem; }
     .info-card p { font-size: 0.88rem; color: var(--muted); }
-
-    /* Banner intermedio */
-    .cta-banner {
-      background: linear-gradient(90deg, #2a0a0e 0%, #1a1a1f 100%);
-      border: 1px solid var(--alfa-red);
-      border-radius: 10px;
-      padding: 1.2rem;
-      margin: 1.5rem 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .cta-banner h3 { font-size: 1.15rem; margin-bottom: 0.2rem; }
-    .cta-banner p { font-size: 0.88rem; color: var(--muted); }
 
     /* Search & Models */
     .search-box {
@@ -104,37 +85,39 @@
     }
     .models-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
     }
     .model-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem;
+      padding: 0.95rem 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 0.35rem;
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
     }
     .model-card:hover {
       border-color: var(--wa);
+      background: #202026;
       transform: translateY(-2px);
     }
-    .model-card .years { font-size: 0.78rem; color: #ff6b78; font-weight: 700; }
-    .model-card .name { font-size: 1.05rem; font-weight: 700; color: #fff; margin-top: 0.15rem; }
-    .model-card .cta {
-      font-size: 0.85rem;
-      background: var(--wa);
-      color: #052e16;
-      text-align: center;
-      padding: 0.55rem 0.6rem;
-      border-radius: 6px;
-      font-weight: 800;
+    .model-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
     }
-    .model-card:hover .cta { background: var(--wa-hover); }
+    .model-card .years { color: #ff6b78; font-weight: 700; }
+    .model-card .quote-link {
+      color: var(--wa);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .model-card .name { font-size: 1rem; font-weight: 700; color: #fff; }
 
     /* Cities */
     .cities-grid {
@@ -160,7 +143,7 @@
       border-top: 1px solid var(--border);
       margin-top: 3rem;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .float-wa {
       position: fixed;
@@ -169,11 +152,11 @@
       background: var(--wa);
       color: #052e16;
       font-weight: 800;
-      padding: 0.85rem 1.3rem;
+      padding: 0.8rem 1.25rem;
       border-radius: 999px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.55);
       z-index: 99;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
   </style>
 </head>
@@ -183,8 +166,8 @@
     <div class="badge">Especialistas en Colombia · 1965 – 2026</div>
     <h1>Repuestos para Alfa Romeo Colombia</h1>
     <p>Importación y venta de repuestos originales OEM y homologados para clásicos, deportivos, sedanes y SUV. Envíos seguros a los 32 municipios principales.</p>
-    <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20Alfa%20Romeo.%20Quiero%20cotizar%20aqu%C3%AD." target="_blank" rel="noopener">
-      ¿Necesitas repuestos? Cotiza aquí
+    <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20Alfa%20Romeo." target="_blank" rel="noopener">
+      WhatsApp · 317 802 0711
     </a>
   </header>
 
@@ -204,36 +187,21 @@
       </div>
     </div>
 
-    <div class="cta-banner">
-      <div>
-        <h3>¿Necesitas repuestos para tu Alfa Romeo?</h3>
-        <p>Toca el botón o selecciona tu modelo abajo para ir directo a WhatsApp.</p>
-      </div>
-      <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20quiero%20cotizar%20un%20repuesto%20para%20mi%20Alfa%20Romeo." target="_blank" rel="noopener">
-        Cotiza aquí · 317 802 0711
-      </a>
-    </div>
-
-    <h2>Toca tu Modelo o Serie para Cotizar (1965 – 2026)</h2>
+    <h2>Catálogo por Año y Modelo (1965 – 2026)</h2>
     <input type="text" id="search" class="search-box" placeholder="Buscar modelo o año (ej. 156, Giulia, Spider, 1974, Stelvio, Tonale)...">
     <div class="models-grid" id="modelsList"></div>
 
-    <h2>Envíos a los 32 Municipios Principales (clic para cotizar envío)</h2>
+    <h2>Envíos a los 32 Municipios Principales</h2>
     <div class="cities-grid" id="citiesList"></div>
   </main>
 
   <footer>
-    <p><strong>Repuestos Alfa Romeo Colombia</strong></p>
-    <p style="margin: 0.6rem 0;">
-      <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20Alfa%20Romeo.%20Deseo%20cotizar%20aqu%C3%AD." target="_blank" rel="noopener">
-        ¿Necesitas repuestos? Cotiza aquí
-      </a>
-    </p>
-    <p>Motor, suspensión, frenos, caja de cambios, electrónica, carrocería y empaques.</p>
+    <p><strong>Repuestos Alfa Romeo Colombia</strong> · WhatsApp: <a href="https://wa.me/573178020711" style="color:#25d366; font-weight:700;">+57 317 802 0711</a></p>
+    <p style="margin-top:0.3rem;">Motor, suspensión, frenos, caja de cambios, electrónica, carrocería y empaques.</p>
   </footer>
 
   <a class="float-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20mi%20Alfa%20Romeo." target="_blank" rel="noopener">
-    Cotiza aquí · WhatsApp
+    WhatsApp
   </a>
 
   <script>
@@ -293,11 +261,11 @@
         const msg = encodeURIComponent(`Hola, necesito repuestos para Alfa Romeo ${m.name} (${m.years}). Quiero cotizar aquí.`);
         return `
           <a class="model-card" href="https://wa.me/${waNumber}?text=${msg}" target="_blank" rel="noopener">
-            <div>
-              <div class="years">${m.years}</div>
-              <div class="name">${m.name}</div>
+            <div class="model-top">
+              <span class="years">${m.years}</span>
+              <span class="quote-link">Cotiza aquí →</span>
             </div>
-            <div class="cta">Cotiza aquí</div>
+            <div class="name">${m.name}</div>
           </a>
         `;
       }).join("");
