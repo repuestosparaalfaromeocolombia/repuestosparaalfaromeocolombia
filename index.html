@@ -3,181 +3,350 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Repuestos para Alfa Romeo Colombia | 1965 - 2026</title>
-  <meta name="description" content="Repuestos originales OEM y homologados para Alfa Romeo en Colombia. Todos los modelos desde 1965 hasta 2026. Envíos a los 32 municipios principales.">
-  <meta name="keywords" content="repuestos alfa romeo colombia, partes alfa romeo bogota, repuestos alfa romeo medellin, alfa romeo 156, 159, giulia, stelvio, tonale, mito, giulietta">
+  <title>Repuestos Alfa Romeo Colombia | Todos los Modelos</title>
+  <meta name="description" content="Repuestos originales OEM y homologados para Alfa Romeo en Colombia. Todos los modelos y cobertura nacional.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f0f11;
-      --card: #1a1a1f;
-      --alfa-red: #b80f1d;
-      --text: #f3f3f3;
-      --muted: #a1a1aa;
-      --border: #2c2c34;
+      --bg: #07070a;
+      --surface: rgba(20, 20, 27, 0.72);
+      --surface-hover: rgba(34, 34, 46, 0.92);
+      --alfa: #c8102e;
+      --alfa-glow: rgba(200, 16, 46, 0.35);
+      --text: #f5f5f7;
+      --muted: #9898a6;
+      --line: rgba(255, 255, 255, 0.08);
       --wa: #25d366;
-      --wa-hover: #20bd5a;
+      --wa-dark: #062e16;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 80% 0%, rgba(200, 16, 46, 0.14), transparent 42%),
+        radial-gradient(circle at 15% 45%, rgba(255, 255, 255, 0.03), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
     a { color: inherit; text-decoration: none; }
 
-    /* Portada principal con 1798551538458.jpg */
-    .hero {
-      border-bottom: 3px solid var(--alfa-red);
-      background: #0b0b0d;
-      text-align: center;
+    /* Barra superior moderna */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 7, 10, 0.78);
+      border-bottom: 1px solid var(--line);
     }
-    .hero-link {
-      display: block;
-      max-width: 1200px;
+    .topbar-inner {
+      max-width: 1080px;
       margin: 0 auto;
-    }
-    .hero img {
-      display: block;
-      width: 100%;
-      max-height: 540px;
-      object-fit: cover;
-    }
-    .hero-bar {
+      padding: 0.85rem 1.25rem;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0.85rem 1rem;
+      gap: 1rem;
     }
-    .hero-bar span {
-      font-size: 0.9rem;
-      color: var(--muted);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
-    .btn-wa {
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--alfa);
+      box-shadow: 0 0 14px var(--alfa);
+    }
+    .wa-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 0.5rem;
       background: var(--wa);
-      color: #052e16;
-      font-weight: 800;
-      padding: 0.65rem 1.25rem;
-      border-radius: 999px;
+      color: var(--wa-dark);
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
       font-size: 0.92rem;
-      transition: transform 0.15s ease, background 0.15s ease;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      box-shadow: 0 0 24px rgba(37, 211, 102, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+    .wa-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(37, 211, 102, 0.42);
+    }
 
-    /* Contenedor principal */
-    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
-    h2 { font-size: 1.3rem; margin: 1.6rem 0 0.9rem; border-left: 4px solid var(--alfa-red); padding-left: 0.6rem; }
+    /* Portada con imagen 1798551538458.jpg */
+    .hero {
+      max-width: 1080px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0d0d12;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: clamp(260px, 52vw, 520px);
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 7, 10, 0.08) 0%,
+        rgba(7, 7, 10, 0.25) 55%,
+        rgba(7, 7, 10, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+    .hero-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .hero-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #ff758a;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .hero-overlay h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(1.4rem, 3.6vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
 
-    /* Buscador */
+    /* Contenedor */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 1rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .section-head h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-head span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Buscador glass */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
     .search-box {
       width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
       color: var(--text);
-      font-size: 1rem;
-      margin-bottom: 0.9rem;
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .search-box:focus {
+      outline: none;
+      border-color: rgba(200, 16, 46, 0.7);
+      box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.14);
+    }
+    .search-box::placeholder { color: var(--muted); }
 
-    /* Un solo bloque para años y modelos */
-    .models-block {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    /* Lista unificada con acción integrada en el texto */
+    .catalog {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
       overflow: hidden;
     }
     .model-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.18s ease, padding-left 0.18s ease;
     }
     .model-row:last-child { border-bottom: none; }
-    .model-row:hover { background: #24242b; }
-    .model-info {
+    .model-row:hover {
+      background: var(--surface-hover);
+      padding-left: 1.6rem;
+    }
+    .model-main {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 0.6rem;
+      gap: 0.35rem 0.75rem;
     }
-    .years {
-      color: #ff6b78;
-      font-weight: 700;
-      font-size: 0.85rem;
-      min-width: 95px;
-    }
-    .name {
-      color: #fff;
+    .model-name {
+      font-family: "Outfit", sans-serif;
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 1.04rem;
+      color: #fff;
     }
-    .quote-text {
+    .model-inline-cta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .model-row:hover .model-inline-cta {
       color: var(--wa);
-      font-weight: 700;
-      font-size: 0.82rem;
+    }
+    .model-years {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ff758a;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* 32 Municipios */
+    /* Cobertura */
+    .cities-section { margin-top: 3rem; }
     .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 0.55rem;
+    }
+    .city-item {
+      padding: 0.7rem 0.9rem;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .city-item:hover {
+      color: #fff;
+      border-color: rgba(37, 211, 102, 0.55);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 3.5rem auto 2rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .city-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .city-pill:hover { border-color: var(--alfa-red); color: #fff; }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 1rem;
-      border-top: 1px solid var(--border);
-      margin-top: 2.5rem;
+      justify-content: space-between;
+      gap: 0.75rem;
       color: var(--muted);
       font-size: 0.86rem;
+    }
+
+    @media (max-width: 600px) {
+      .model-row { padding: 0.95rem 1.05rem; }
+      .model-row:hover { padding-left: 1.2rem; }
+      .wa-pill { padding: 0.5rem 0.95rem; font-size: 0.86rem; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <a class="hero-link" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20Alfa%20Romeo." target="_blank" rel="noopener">
-      <img src="./1798551538458.jpg" alt="Repuestos para Alfa Romeo Colombia 1965 - 2026">
-    </a>
-    <div class="hero-bar">
-      <span>Catálogo 1965 – 2026 · Envíos a los 32 municipios principales</span>
-      <a class="btn-wa" href="https://wa.me/573178020711?text=Hola%2C%20necesito%20repuestos%20para%20Alfa%20Romeo." target="_blank" rel="noopener">
-        WhatsApp · 317 802 0711
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>Alfa Romeo Colombia</span>
+      </a>
+      <a class="wa-pill" href="https://wa.me/573178020711?text=Hola%2C%20busco%20repuestos%20para%20Alfa%20Romeo." target="_blank" rel="noopener">
+        317 802 0711
       </a>
     </div>
   </header>
 
-  <main>
-    <h2>Años y Modelos Disponibles (1965 – 2026)</h2>
-    <input type="text" id="search" class="search-box" placeholder="Buscar modelo o año (ej. 156, Giulia, Spider, 1974, Stelvio, Tonale)...">
-    <div class="models-block" id="modelsList"></div>
+  <section class="hero">
+    <a class="hero-frame" href="https://wa.me/573178020711?text=Hola%2C%20quiero%20cotizar%20repuestos%20para%20Alfa%20Romeo." target="_blank" rel="noopener">
+      <img src="./1798551538458.jpg" alt="Repuestos para Alfa Romeo Colombia">
+      <div class="hero-overlay">
+        <div>
+          <div class="hero-tag">OEM &amp; Homologados · Colombia</div>
+          <h1>Repuestos para Alfa Romeo</h1>
+        </div>
+      </div>
+    </a>
+  </section>
 
-    <h2>Envíos a los 32 Municipios Principales</h2>
-    <div class="cities-grid" id="citiesList"></div>
+  <main>
+    <div class="section-head">
+      <h2>Todos los Modelos</h2>
+      <span>Toca cualquier referencia para cotizar en WhatsApp</span>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="search" class="search-box" placeholder="Filtrar por modelo, serie o año (Giulia, 156, Stelvio, 1974)...">
+    </div>
+
+    <div class="catalog" id="modelsList"></div>
+
+    <section class="cities-section">
+      <div class="section-head">
+        <h2>Cobertura Nacional</h2>
+        <span>32 capitales y municipios principales</span>
+      </div>
+      <div class="cities-grid" id="citiesList"></div>
+    </section>
   </main>
 
   <footer>
-    <p><strong>Repuestos para Alfa Romeo Colombia</strong> · WhatsApp: <a href="https://wa.me/573178020711" style="color:#25d366; font-weight:700;">+57 317 802 0711</a></p>
-    <p style="margin-top:0.3rem;">Motor, suspensión, frenos, caja de cambios, electrónica, carrocería y empaques.</p>
+    <span>Repuestos Alfa Romeo Colombia</span>
+    <a href="https://wa.me/573178020711" target="_blank" rel="noopener">WhatsApp +57 317 802 0711</a>
   </footer>
 
   <script>
@@ -225,34 +394,34 @@
       "Sincelejo", "Ibagué", "Cali", "Mitú", "Puerto Carreño"
     ];
 
-    const modelsContainer = document.getElementById("modelsList");
-    const searchInput = document.getElementById("search");
+    const catalogEl = document.getElementById("modelsList");
+    const searchEl = document.getElementById("search");
 
-    function renderModels(filter = "") {
+    function renderCatalog(filter = "") {
       const q = filter.toLowerCase().trim();
-      const filtered = models.filter(m =>
+      const items = models.filter(m =>
         m.name.toLowerCase().includes(q) || m.years.includes(q)
       );
-      modelsContainer.innerHTML = filtered.map(m => {
+      catalogEl.innerHTML = items.map(m => {
         const msg = encodeURIComponent(`Hola, necesito repuestos para Alfa Romeo ${m.name} (${m.years}).`);
         return `
           <a class="model-row" href="https://wa.me/${waNumber}?text=${msg}" target="_blank" rel="noopener">
-            <div class="model-info">
-              <span class="years">${m.years}</span>
-              <span class="name">${m.name}</span>
+            <div class="model-main">
+              <span class="model-name">${m.name}</span>
+              <span class="model-inline-cta">· cotiza aquí</span>
             </div>
-            <span class="quote-text">Cotiza aquí →</span>
+            <span class="model-years">${m.years}</span>
           </a>
         `;
       }).join("");
     }
 
-    searchInput.addEventListener("input", e => renderModels(e.target.value));
-    renderModels();
+    searchEl.addEventListener("input", e => renderCatalog(e.target.value));
+    renderCatalog();
 
     document.getElementById("citiesList").innerHTML = cities.map(c => {
-      const cityMsg = encodeURIComponent(`Hola, necesito cotizar repuestos para Alfa Romeo con envío a ${c}.`);
-      return `<a class="city-pill" href="https://wa.me/${waNumber}?text=${cityMsg}" target="_blank" rel="noopener">${c}</a>`;
+      const msg = encodeURIComponent(`Hola, necesito repuestos para Alfa Romeo con envío a ${c}.`);
+      return `<a class="city-item" href="https://wa.me/${waNumber}?text=${msg}" target="_blank" rel="noopener">${c}</a>`;
     }).join("");
   </script>
 </body>
